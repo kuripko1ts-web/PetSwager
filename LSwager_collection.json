@@ -1,0 +1,1483 @@
+{
+  "info": {
+    "_postman_id": "dee93c50-d4bd-4e74-83af-b26711104512",
+    "name": "PET Swager",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "6811393"
+  },
+  "item": [
+    {
+      "name": "New Request",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{petstore}}/pet/findByStatus",
+          "host": [
+            "{{petstore}}"
+          ],
+          "path": [
+            "pet",
+            "findByStatus"
+          ],
+          "query": [
+            {
+              "key": "available",
+              "value": "true",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Сервер доступний та працює",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Сервер доступний та працює\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Відповідь містить дані про склад\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    // Перевіряємо, що повернувся об'єкт, а не порожня відповідь\r",
+              "    pm.expect(jsonData).to.be.an('object');\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{petstore}}/store/inventory",
+          "host": [
+            "{{petstore}}"
+          ],
+          "path": [
+            "store",
+            "inventory"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Post order set orderID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "\r",
+              "// Отримуємо відповідь як чистий текст\r",
+              "const responseText = pm.response.text();\r",
+              "\r",
+              "// Шукаємо значення id за допомогою регулярного виразу\r",
+              "const match = responseText.match(/\"id\":\\s*(\\d+)/);\r",
+              "\r",
+              "if (match && match[1]) {\r",
+              "    const orderID = match[1];\r",
+              "    pm.globals.set(\"orderID\", orderID);\r",
+              "    console.log(\"Збережено orderID як рядок:\", orderID);\r",
+              "} else {\r",
+              "    console.log(\"ID не знайдено у відповіді\");\r",
+              "}\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": 0,\r\n  \"petId\": 123,\r\n  \"quantity\": 2,\r\n  \"shipDate\": \"2026-04-25T14:52:28.895Z\",\r\n  \"status\": \"placed\",\r\n  \"complete\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{petstore}}/store/order",
+          "host": [
+            "{{petstore}}"
+          ],
+          "path": [
+            "store",
+            "order"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get order with ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{petstore}}/store/order/:id",
+          "host": [
+            "{{petstore}}"
+          ],
+          "path": [
+            "store",
+            "order",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "{{orderID}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete order",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{petstore}}/store/order/:id",
+          "host": [
+            "{{petstore}}"
+          ],
+          "path": [
+            "store",
+            "order",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "{{orderID}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "check deleted order",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 404\", function () {\r",
+              "    pm.response.to.have.status(404);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response body contains 'Order not found'\", function () {\r",
+              "    pm.expect(pm.response.text()).to.include(\"Order not found\");\r",
+              "    });"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{petstore}}/store/order/:id",
+          "host": [
+            "{{petstore}}"
+          ],
+          "path": [
+            "store",
+            "order",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "{{orderID}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POst Username samve UN and FN",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "// Беремо дані зі змінних, які ми самі створили в Pre-request Script\r",
+              "\r",
+              "const savedUsername = pm.variables.get(\"temp_username\");\r",
+              "const savedFirstName = pm.variables.get(\"temp_firstName\");\r",
+              "\r",
+              "pm.collectionVariables.set(\"username\", savedUsername);\r",
+              "pm.collectionVariables.set(\"firstName\", savedFirstName);\r",
+              "\r",
+              "console.log(\"Збережено користувача:\", savedUsername);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Генеруємо дані самі\r",
+              "const randomUser = \"user_\" + Math.random().toString(36).substring(7);\r",
+              "const randomFName = \"Pavel_\" + Math.floor(Math.random() * 1000);\r",
+              "\r",
+              "// Зберігаємо їх у змінні, щоб використати в Body та в тестах\r",
+              "pm.variables.set(\"temp_username\", randomUser);\r",
+              "pm.variables.set(\"temp_firstName\", randomFName);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "[{\r\n  \"id\": 0,\r\n  \"username\": \"{{temp_username}}\",\r\n  \"firstName\": \"{{temp_firstName}}\",\r\n  \"email\": \"Pa_sha001@ukr.net\",\r\n  \"password\": \"1234567\",\r\n  \"phone\": \"52390\",\r\n  \"userStatus\": 0\r\n}]",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{petstore}}/user/createWithArray",
+          "host": [
+            "{{petstore}}"
+          ],
+          "path": [
+            "user",
+            "createWithArray"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get created username",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "const responseText = pm.response.text();\r",
+              "\r",
+              "// Шукаємо значення id за допомогою регулярного виразу\r",
+              "const match = responseText.match(/\"id\":\\s*(\\d+)/);\r",
+              "\r",
+              "if (match && match[1]) {\r",
+              "    const current_user_id = match[1];\r",
+              "    pm.collectionVariables.set(\"current_user_id\", current_user_id);\r",
+              "    console.log(\"Збережено orderID як рядок:\", current_user_id);\r",
+              "} else {\r",
+              "    console.log(\"ID не знайдено у відповіді\");\r",
+              "}\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{petstore}}/user/:id",
+          "host": [
+            "{{petstore}}"
+          ],
+          "path": [
+            "user",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "{{username}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "put fixed value to created username Copy",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Після PUT ми обов'язково маємо зробити GET, щоб перевірити, що дані реально змінилися",
+              "// Але базову перевірку відповіді PUT можна зробити так:",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"Відповідь сервера містить ID або повідомлення про успіх\", function () {",
+              "    pm.expect(response.message).to.not.be.undefined;",
+              "});",
+              "",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "const updatedFName = \"SenPavel\" + Math.floor(Math.random() * 1000);",
+              "pm.collectionVariables.set(\"NewFN\", updatedFName);",
+              "",
+              "console.log(\"Update username: \" + pm.collectionVariables.get(\"username\"));",
+              "console.log(\"New FN for username: \" + updatedFName);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": {{current_user_id}},\r\n  \"username\": \"{{username}}\", \r\n  \"firstName\": \"{{NewFN}}\",\r\n  \"lastName\": \"QA_Expert\",\r\n  \"email\": \"Pa_sha001@ukr.net\",\r\n  \"password\": \"same_password_123\",\r\n  \"phone\": \"52390\",\r\n  \"userStatus\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{petstore}}/user/{{username}}",
+          "host": [
+            "{{petstore}}"
+          ],
+          "path": [
+            "user",
+            "{{username}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get fixed FN User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"FirstName успішно оновлено в базі даних\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    \r",
+              "    // Беремо очікуване значення, яке ми зберегли перед PUT\r",
+              "    const expectedName = pm.collectionVariables.get(\"NewFN\");\r",
+              "\r",
+              "    // Порівнюємо фактичне ім'я з очікуваним\r",
+              "    pm.expect(jsonData.firstName).to.eql(expectedName);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{petstore}}/user/{{username}}?id={{current_user_id}}",
+          "host": [
+            "{{petstore}}"
+          ],
+          "path": [
+            "user",
+            "{{username}}"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "{{current_user_id}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete user",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "if (pm.response.code === 200) {\r",
+              "    pm.collectionVariables.unset(\"current_user_id\");\r",
+              "    pm.collectionVariables.unset(\"firstName\");\r",
+              "    pm.collectionVariables.set(\"username\", null); // Можна встановити null\r",
+              "    pm.collectionVariables.unset(\"NewFN\");\r",
+              "    \r",
+              "    console.log(\"Змінні очищено після видалення юзера\");\r",
+              "}\r",
+              "postman.setNextRequest(null);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{petstore}}/user/:id?id={{current_user_id}}",
+          "host": [
+            "{{petstore}}"
+          ],
+          "path": [
+            "user",
+            ":id"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "{{current_user_id}}"
+            }
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "{{username}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "put FIXED value to created username",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "const savedUsername = pm.variables.get(\"temp_username\");\r",
+              "const savedFirstName = pm.variables.get(\"temp_firstName\");\r",
+              "\r",
+              "pm.collectionVariables.set(\"username\", savedUsername);\r",
+              "pm.collectionVariables.set(\"firstName\", savedFirstName);\r",
+              "\r",
+              "console.log(\"Збережено користувача:\", savedUsername);\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": 0,\r\n  \"username\": \"fixed\",\r\n  \"firstName\": \"fixed\",\r\n  \"lastName\": \"fixed\",\r\n  \"email\": \"fixed\",\r\n  \"password\": \"fixed\",\r\n  \"phone\": \"fixed\",\r\n  \"userStatus\": 0\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{petstore}}/user/{{username}}",
+          "host": [
+            "{{petstore}}"
+          ],
+          "path": [
+            "user",
+            "{{username}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get  username fixed",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{petstore}}/user/fixed",
+          "host": [
+            "{{petstore}}"
+          ],
+          "path": [
+            "user",
+            "fixed"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "\r",
+              "const response = pm.response.json();\r",
+              "\r",
+              "// Використовуємо регулярний вираз або спліт, щоб дістати тільки цифри\r",
+              "// \"logged in user session:1777276567917\" -> нам треба 1777276567917\r",
+              "const messageText = response.message;\r",
+              "const sessionId = messageText.split(':').pop(); \r",
+              "\r",
+              "// Зберігаємо в змінні\r",
+              "pm.collectionVariables.set(\"active_session_id\", sessionId);\r",
+              "\r",
+              "console.log(\"Отримано Session ID:\", sessionId);\r",
+              "pm.test(\"Формат повідомлення коректний\", function () {\r",
+              "    pm.expect(response.message).to.include(\"logged in user session\");\r",
+              "});\r",
+              "\r",
+              "const serverHeader = pm.response.headers.get(\"Server\");\r",
+              "console.log(\"Server info\", serverHeader);\r",
+              "const xExpires = pm.response.headers.get(\"X-Expires-After\");\r",
+              "console.log(\"x-expires-after\", xExpires);\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{petstore}}/user/login",
+          "host": [
+            "{{petstore}}"
+          ],
+          "path": [
+            "user",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "const jsonData = pm.response.json();\r",
+              " \r",
+              "const expectedName = pm.collectionVariables.get(\"User Number\");\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": 0,\r\n  \"username\": \"{{$randomFileName}}\",\r\n  \"firstName\": \"PAvel\",\r\n  \"lastName\": \"KP\",\r\n  \"email\": \"1\",\r\n  \"password\": \"2\",\r\n  \"phone\": \"3\",\r\n  \"userStatus\": 0\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{petstore}}/user",
+          "host": [
+            "{{petstore}}"
+          ],
+          "path": [
+            "user"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "post new pet",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "const responseText = pm.response.text();\r",
+              "\r",
+              "// Шукаємо значення id за допомогою регулярного виразу\r",
+              "const match = responseText.match(/\"id\":\\s*(\\d+)/);\r",
+              "\r",
+              "if (match && match[1]) {\r",
+              "    const pet_id = match[1];\r",
+              "    pm.collectionVariables.set(\"petId\", pet_id);\r",
+              "    console.log(\"Збережено orderID як рядок:\", pet_id);\r",
+              "} else {\r",
+              "    console.log(\"ID не знайдено у відповіді\");\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": 52390,\r\n  \"category\": {\r\n    \"id\": 1,\r\n    \"name\": \"Retriver\"\r\n  },\r\n  \"name\": \"Kuzya\",\r\n  \"photoUrls\": [\r\n    \"old-photo.jpg\",\r\n    \"newly-uploaded-photo.jpg\"\r\n  ],\r\n  \"tags\": [\r\n    {\r\n      \"id\": 1,\r\n      \"name\": \"my first\"\r\n    }\r\n  ],\r\n  \"status\": \"available\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{petstore}}/pet",
+          "host": [
+            "{{petstore}}"
+          ],
+          "path": [
+            "pet"
+          ],
+          "query": [
+            {
+              "key": "available",
+              "value": "true",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "upload image",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+              "",
+              "if (pm.response.code === 200 && contentType.includes(\"application/json\")) {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.test(\"Файл успішно завантажено\", function () {",
+              "        pm.expect(response.message).to.include(\"File uploaded to\");",
+              "    });",
+              "",
+              "    pm.test(\"Метадані збережені\", function () {",
+              "        pm.expect(response.message).to.include(\"My pet photo\");",
+              "    });",
+              "} else {",
+              "    pm.test(\"Файл успішно завантажено\", function () {",
+              "        pm.expect.fail(\"Server returned a non-JSON response (status \" + pm.response.code + \"). Body: \" + pm.response.text().substring(0, 200));",
+              "    });",
+              "",
+              "    pm.test(\"Метадані збережені\", function () {",
+              "        pm.expect.fail(\"Server returned a non-JSON response (status \" + pm.response.code + \"). Body: \" + pm.response.text().substring(0, 200));",
+              "    });",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "additionalMetadata",
+              "value": "My pet photo",
+              "type": "text",
+              "uuid": "9172ab5c-d024-4551-94a9-20887def274a"
+            },
+            {
+              "key": "file",
+              "type": "file",
+              "uuid": "6c8d7732-6b1d-44e4-98b5-5bf6d03e01b6",
+              "src": "postman-cloud:///1f142d44-c7e9-44a0-bc90-fc889e54a744"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{petstore}}/pet/{{petId}}/uploadImage",
+          "host": [
+            "{{petstore}}"
+          ],
+          "path": [
+            "pet",
+            "{{petId}}",
+            "uploadImage"
+          ],
+          "query": [
+            {
+              "key": "",
+              "value": null,
+              "disabled": true
+            }
+          ]
+        },
+        "description": "# Upload Image\n\nUploads an image file for a specific pet to the Petstore API. The request uses `multipart/form-data` to send both optional metadata text and the image file.\n\n---\n\n## Endpoint\n\n**Method:** `POST`  \n**URL:** `{{petstore}}/pet/{{petId}}/uploadImage`\n\n---\n\n## Path Variables\n\n| Variable | Description |\n|----------|-------------|\n| `petstore` | Base URL of the Petstore API (e.g. `https://petstore.swagger.io/v2`) |\n| `petId` | The unique ID of the pet to upload an image for |\n\n---\n\n## Request Body\n\n**Body type:** `form-data`\n\n| Key | Type | Description |\n|-----|------|-------------|\n| `additionalMetadata` | text | Optional text metadata to associate with the uploaded image (e.g. `\"My pet photo\"`) |\n| `file` | file | The image file to upload |\n\n---\n\n## Expected Response\n\n**Status:** `200 OK`\n\n**Body (JSON):**\n\n```json\n{\n  \"code\": 200,\n  \"type\": \"unknown\",\n  \"message\": \"additionalMetadata: My pet photo\\nFile uploaded to ./golden-retriever-bridge-pose-1-.jpg, 39818 bytes\"\n}\n```\n\n| Field | Type | Description |\n|-------|------|-------------|\n| `code` | number | HTTP status code returned by the server |\n| `type` | string | Response type identifier |\n| `message` | string | Confirmation message including metadata and uploaded file details |\n\n---\n\n## Tests\n\nThe following tests are run against the response:\n\n1. **Status code is 200** — Verifies the response status code is `200`.\n2. **Файл успішно завантажено** — Verifies that `response.message` contains `\"File uploaded to\"`, confirming the file was successfully saved on the server.\n3. **Метадані збережені** — Verifies that `response.message` contains the value provided in `additionalMetadata`, confirming the metadata was correctly stored."
+      },
+      "response": []
+    },
+    {
+      "name": "Get petID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "const countBefore = pm.response.json().photoUrls.length;\r",
+              "pm.collectionVariables.set(\"countIMBefore\", countBefore);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{petstore}}/pet/:id",
+          "host": [
+            "{{petstore}}"
+          ],
+          "path": [
+            "pet",
+            ":id"
+          ],
+          "query": [
+            {
+              "key": "",
+              "value": null,
+              "disabled": true
+            }
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "52390"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete petID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "const countBefore = pm.response.json().photoUrls.length;\r",
+              "pm.collectionVariables.set(\"countIMBefore\", countBefore);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "key",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{petstore}}/pet/:id",
+          "host": [
+            "{{petstore}}"
+          ],
+          "path": [
+            "pet",
+            ":id"
+          ],
+          "query": [
+            {
+              "key": "",
+              "value": null,
+              "disabled": true
+            }
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "52390"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": 52391,\r\n  \"category\": {\r\n    \"id\": 0,\r\n    \"name\": \"testFix\"\r\n  },\r\n  \"name\": \"testFix\",\r\n  \"photoUrls\": [\r\n    \"testFix\"\r\n  ],\r\n  \"tags\": [\r\n    {\r\n      \"id\": 1,\r\n      \"name\": \"testFix\"\r\n    }\r\n  ],\r\n  \"status\": \"unavailable\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{petstore}}/pet",
+          "host": [
+            "{{petstore}}"
+          ],
+          "path": [
+            "pet"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get petID After",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Кількість фото збільшилась\", function () {\r",
+              "    const countAfter = pm.response.json().photoUrls.length;\r",
+              "    const countBefore = pm.collectionVariables.get(\"countBefore\");\r",
+              "    pm.expect(countAfter).to.be.above(countBefore);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{petstore}}/pet/:id",
+          "host": [
+            "{{petstore}}"
+          ],
+          "path": [
+            "pet",
+            ":id"
+          ],
+          "query": [
+            {
+              "key": "",
+              "value": null,
+              "disabled": true
+            }
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "52390"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get petID Validation",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "\r",
+              "// Перевіряємо, чи змінна взагалі існує\r",
+              "// 1. Отримуємо дані з налаштувань колекції\r",
+              "const schemaData = pm.collectionVariables.get(\"pet_schema\");\r",
+              "\r",
+              "// 2. Перевіряємо, чи ми взагалі щось дістали\r",
+              "if (schemaData) {\r",
+              "    try {\r",
+              "        const schema = JSON.parse(schemaData);\r",
+              "        \r",
+              "        pm.test(\"Валідація JSON схеми\", function () {\r",
+              "            pm.expect(tv4.validate(pm.response.json(), schema)).to.be.true;\r",
+              "        });\r",
+              "    } catch (e) {\r",
+              "        pm.test(\"Помилка структури JSON у змінній\", function () {\r",
+              "            pm.expect.fail(\"Перевір pet_schema на наявність лишніх ком або коментарів\");\r",
+              "        });\r",
+              "    }\r",
+              "} else {\r",
+              "    pm.test(\"Помилка конфігурації\", function () {\r",
+              "        pm.expect.fail(\"Змінна 'pet_schema' порожня або не знайдена в Collection Variables\");\r",
+              "    });\r",
+              "}\r",
+              "\r",
+              "var schema = {\r",
+              "    \"items\": {\r",
+              "        \"type\": \"boolean\"\r",
+              "    }\r",
+              "};\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{petstore}}/pet/:id",
+          "host": [
+            "{{petstore}}"
+          ],
+          "path": [
+            "pet",
+            ":id"
+          ],
+          "query": [
+            {
+              "key": "",
+              "value": null,
+              "disabled": true
+            }
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "52390"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get petID Validation Copy",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "\r",
+              "// Перевіряємо, чи змінна взагалі існує\r",
+              "// 1. Отримуємо дані з налаштувань колекції\r",
+              "const schemaDataT = pm.collectionVariables.get(\"pet_schema\");\r",
+              "\r",
+              "pm.test('Schema is valid', function() {\r",
+              "   pm.expect(tv4.validate(pm.response.json(), schemaDataT)).to.be.true;\r",
+              "});\r",
+              "\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{petstore}}/pet/:id",
+          "host": [
+            "{{petstore}}"
+          ],
+          "path": [
+            "pet",
+            ":id"
+          ],
+          "query": [
+            {
+              "key": "",
+              "value": null,
+              "disabled": true
+            }
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "52390"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "value",
+        "value": "special-key",
+        "type": "string"
+      },
+      {
+        "key": "key",
+        "value": "api_key",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "petstore",
+      "value": "https://petstore.swagger.io/v2"
+    },
+    {
+      "key": "username",
+      "value": ""
+    },
+    {
+      "key": "active_session_id",
+      "value": ""
+    },
+    {
+      "key": "petId",
+      "value": ""
+    },
+    {
+      "key": "countIMBefore",
+      "value": ""
+    },
+    {
+      "key": "pet_schema",
+      "value": "{\n  \"type\": \"object\",\n  \"required\": [\"id\", \"name\", \"photoUrls\"],\n  \"properties\": {\n    \"id\": { \"type\": \"integer\" },\n    \"name\": { \"type\": \"string\" },\n    \"category\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"id\": { \"type\": \"integer\" },\n        \"name\": { \"type\": \"string\" }\n      }\n    },\n    \"photoUrls\": {\n      \"type\": \"array\",\n      \"items\": { \"type\": \"string\" }\n    },\n    \"tags\": { \"type\": \"array\" },\n    \"status\": { \"type\": \"string\", \"enum\": [\"available\", \"pending\", \"sold\"] }\n  }\n}"
+    },
+    {
+      "key": "firstName",
+      "value": ""
+    },
+    {
+      "key": "current_user_id",
+      "value": ""
+    }
+  ]
+}
