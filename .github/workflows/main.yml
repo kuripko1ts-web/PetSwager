@@ -4,25 +4,25 @@ on:
   push:
     branches:
       - main
-  workflow_dispatch: # Дозволяє запускати тести вручну кнопкою
+  workflow_dispatch:
 
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4 # Оновлено до v4
 
       - name: Install Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4 # Оновлено до v4
         with:
-          node-version: '18'
+          node-version: '24' # Встановлюємо Node.js 24, як просить GitHub
 
       - name: Install Newman
         run: npm install -g newman
 
       - name: Run API Tests
         run: |
-          newman run "PET Swager.postman_collection.json" \
+          newman run "LSwager_collection.json" \
           -e "PetStore-Global.postman_environment.json" \
           --reporters cli
